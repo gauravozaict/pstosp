@@ -1,0 +1,46 @@
+# =========================================================================
+# Graphify Exclusions for ICTECHP2SMigrator
+# =========================================================================
+
+# Dependencies & Package Managers
+node_modules/
+admin/node_modules/
+backend/vendor/
+
+# Vite & Laravel Build Artifacts
+admin/dist/
+backend/public/admin/
+backend/bootstrap/cache/
+
+# Laravel Storage & Session Cache
+backend/storage/app/
+backend/storage/framework/
+backend/storage/logs/
+backend/.phpunit.result.cache
+
+# Environment & Credentials
+.env
+backend/.env
+
+# Local Process Trackers
+.admin.pid
+.backend.pid
+.queue.pid
+.dev-port
+nohup.out
+*.log
+
+# Git & Tooling
+.git/
+.github/
+.shopify/
+.opencode/node_modules/
+
+# Non-code files (bypasses LLM API key requirement for local-only AST extraction)
+*.md
+*.pdf
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.svg

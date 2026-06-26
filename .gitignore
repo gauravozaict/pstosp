@@ -1,0 +1,14 @@
+/backend/.env
+/backend/.env.*
+/backend/storage/
+/backend/bootstrap/cache/
+/node_modules/
+/vendor/
+/.opencode/
+*.log
+.DS_Store
+Thumbs.db
+
+# Graphify
+graphify-out/
+graphify_init.py

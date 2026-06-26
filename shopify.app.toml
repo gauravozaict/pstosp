@@ -1,0 +1,29 @@
+# Learn more about configuring your app at https://shopify.dev/docs/apps/tools/cli/configuration
+
+client_id = "5d25d11a8e98042d428c0027a8c39d64"
+name = "ICTECHP2SMigrator"
+application_url = "https://recognised-clicks-roger-activated.trycloudflare.com/"
+embedded = true
+
+[build]
+automatically_update_urls_on_dev = true
+
+[webhooks]
+api_version = "2026-04"
+
+  [[webhooks.subscriptions]]
+  uri = "/webhooks/uninstalled"
+  topics = [ "app/uninstalled" ]
+
+  [[webhooks.subscriptions]]
+  uri = "/webhooks/compliance"
+  compliance_topics = [ "customers/data_request", "customers/redact", "shop/redact" ]
+
+[access_scopes]
+# Learn more at https://shopify.dev/docs/apps/tools/cli/configuration#access_scopes
+scopes = "read_discounts,read_inventory,read_locales,read_locations,read_markets,read_online_store_navigation,read_products,read_publications,read_translations,write_customers,write_discounts,write_files,write_inventory,write_locales,write_locations,write_markets,write_online_store_navigation,write_orders,write_products,write_publications,write_translations,read_fulfillments,write_fulfillments,read_merchant_managed_fulfillment_orders,write_merchant_managed_fulfillment_orders,read_third_party_fulfillment_orders,write_third_party_fulfillment_orders"
+
+[auth]
+redirect_urls = [
+  "https://recognised-clicks-roger-activated.trycloudflare.com/auth/shopify/callback"
+]
