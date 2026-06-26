@@ -1,0 +1,35 @@
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Ensure these headers are available to PHP/Laravel (mirrors Laravel public/.htaccess)
+  RewriteCond %{HTTP:Authorization} .
+  RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+  RewriteCond %{HTTP:x-xsrf-token} .
+  RewriteRule .* - [E=HTTP_X_XSRF_TOKEN:%{HTTP:X-XSRF-Token}]
+
+  # Embedded app entrypoint: when Shopify loads the App URL it includes shop/host
+  # Route root to Laravel
+  RewriteCond %{REQUEST_URI} ^/$
+  RewriteRule ^$ /backend/public/index.php [L]
+
+  # Route Shopify-required endpoints to the Laravel app
+  # Webhooks
+  RewriteRule ^webhooks/.* /backend/public/index.php [L]
+  RewriteRule ^customers/(data_request|redact)$ /backend/public/index.php [L]
+  RewriteRule ^shop/redact$ /backend/public/index.php [L]
+
+  # OAuth / auth callbacks
+  RewriteRule ^auth/shopify(/.*)?$ /backend/public/index.php [L]
+
+  # App embedded UI route
+  RewriteRule ^app(/.*)?$ /backend/public/index.php [L]
+
+  # Public API routes used by the app proxy / external calls
+  RewriteRule ^api/.* /backend/public/index.php [L]
+
+  # Default: send everything else to Laravel unless it's an existing file/dir.
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^ /backend/public/index.php [L]
+</IfModule>
